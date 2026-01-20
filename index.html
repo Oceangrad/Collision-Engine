@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collision Engine</title>
+    <style>
+        texture {
+            width: 100%;
+            height: 100%;
+            background-image: var(--texture);
+            background-size: contain;
+            background-repeat: round;
+            z-index: 10;
+            translate: 0 -50%;
+        }
+
+        c-box,player,texture {
+            display: block;
+            position: absolute;
+            text-align: center;
+            align-content: center;
+        }
+    </style>
+</head>
+<body onkeydown="keyDown(event)">
+    <player style="translate: 8em 6em; width: 3.5em; height: 3.5em;">
+        <texture style="--texture: url('textures/temp.jpg'); scale: 1.5;"></texture>
+    </player>
+
+    <c-box style="translate: 0.1em 0.1em; width: 5em; height: 55em;">
+        <texture style="--texture: url('textures/wall_y.jpg');"></texture>
+    </c-box>
+
+    <c-box style="translate: 67em 0.1em; width: 5em; height: 55em;">
+        <texture style="--texture: url('textures/wall_y.jpg');"></texture>
+    </c-box>
+
+    <c-box style="translate: 0.1em 0.1em; width: 67em; height: 5em;">
+        <texture style="--texture: url('textures/wall_x.jpg');"></texture>
+    </c-box>
+
+    <c-box style="translate: 0.1em 50em; width: 67em; height: 5em;">
+        <texture style="--texture: url('textures/wall_x.jpg');"></texture>
+    </c-box>
+
+    <script src="scripts/input.js"></script>
+    <script src="scripts/vector.js"></script>
+    <script src="scripts/bounding-box.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
